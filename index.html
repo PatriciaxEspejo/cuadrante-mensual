@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Cuadrante">
-<meta name="theme-color" content="#111010">
+<meta name="theme-color" content="#f5f2ec">
 <link rel="manifest" href="manifest.json">
 <title>Cuadrante Mensual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,1306 +17,594 @@
   --ink: #111010;
   --paper: #f5f2ec;
   --paper2: #edeae2;
+  --paper3: #e8e4db;
   --rule: #c8c0b0;
   --muted: #888;
-  --accent: #c8aa60;
-  --w1: #1a3a6e;
-  --w2: #8b1a1a;
-  --w3: #5a4a00;
-  --w4: #3d1a5c;
-  --w1l: #dde6f5;
-  --w2l: #f5dede;
-  --w3l: #f5f0d4;
-  --w4l: #ecddf5;
-  --radius: 2px;
-  --shadow: 0 2px 12px rgba(0,0,0,0.12);
+  --muted2: #aaa;
+  --accent: #8b6914;
+  --accentl: #c8aa60;
+  --w1: #1a3a6e; --w2: #8b1a1a; --w3: #5a4a00; --w4: #3d1a5c;
+  --w1l: #dde6f5; --w2l: #f5dede; --w3l: #f5f0d4; --w4l: #ecddf5;
+  --w1t: #1a3a6e; --w2t: #8b1a1a; --w3t: #5a4a00; --w4t: #3d1a5c;
+  --radius: 3px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-html { height: 100%; background: var(--ink); }
-
+html { height: 100%; background: var(--paper2); }
 body {
   font-family: 'Instrument Sans', sans-serif;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper2);
+  color: var(--ink);
   min-height: 100%;
   overscroll-behavior: none;
 }
 
-/* ── TOPBAR ── */
+/* TOPBAR */
 .topbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: sticky; top: 0; z-index: 100;
   background: var(--ink);
-  border-bottom: 1px solid #2a2a2a;
+  border-bottom: 2px solid var(--ink);
   padding: calc(var(--safe-top) + 10px) 20px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between;
 }
+.t-left { display: flex; align-items: baseline; gap: 10px; }
+.app-title { font-family: 'DM Serif Display', serif; font-size: 18px; letter-spacing: -0.02em; color: var(--paper); }
+.app-sub { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(245,242,236,0.45); }
+.t-right { display: flex; gap: 8px; align-items: center; }
 
-.topbar-left { display: flex; align-items: baseline; gap: 10px; }
-
-.app-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: var(--paper);
+.btn-ghost {
+  background: transparent; border: 1px solid rgba(245,242,236,0.25);
+  color: rgba(245,242,236,0.7); padding: 0 12px; height: 30px;
+  border-radius: var(--radius); cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.15s;
 }
+.btn-ghost:hover { border-color: rgba(245,242,236,0.6); color: var(--paper); }
 
-.app-sub {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.topbar-right { display: flex; gap: 8px; align-items: center; }
-
-.btn-icon {
-  background: #1e1e1e;
-  border: 1px solid #2e2e2e;
-  color: var(--paper);
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  transition: background 0.15s;
-}
-.btn-icon:hover { background: #2a2a2a; }
-
-.btn-primary {
-  background: var(--accent);
-  border: none;
-  color: var(--ink);
-  padding: 0 14px;
-  height: 34px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 500;
+.btn-accent {
+  background: var(--accentl); border: none; color: var(--ink);
+  padding: 0 14px; height: 30px; border-radius: var(--radius); cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500;
   transition: opacity 0.15s;
 }
-.btn-primary:hover { opacity: 0.85; }
+.btn-accent:hover { opacity: 0.85; }
 
-/* ── MONTH NAV ── */
+/* MONTH BAR */
 .month-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 20px;
-  background: #181818;
-  border-bottom: 1px solid #222;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 20px; background: var(--paper); border-bottom: 1px solid var(--rule);
 }
-
-.month-display {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.month-name {
-  font-family: 'DM Serif Display', serif;
-  font-size: 20px;
-  color: var(--paper);
-  letter-spacing: -0.02em;
-}
-
-.month-year {
-  font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-}
-
-.month-nav { display: flex; gap: 4px; }
-
+.m-display { display: flex; align-items: baseline; gap: 8px; }
+.m-name { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--ink); letter-spacing: -0.02em; }
+.m-year { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+.m-nav { display: flex; gap: 4px; }
 .nav-btn {
-  background: #222;
-  border: 1px solid #333;
-  color: var(--paper);
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s;
+  background: var(--paper2); border: 1px solid var(--rule); color: var(--ink);
+  width: 28px; height: 28px; border-radius: var(--radius); cursor: pointer;
+  font-size: 13px; display: flex; align-items: center; justify-content: center; transition: background 0.15s;
 }
-.nav-btn:hover { background: #333; }
+.nav-btn:hover { background: var(--paper3); }
 
-/* ── MANTRA STRIP ── */
-.mantra-strip {
-  background: #0a0a0a;
-  border-bottom: 1px solid #1a1a1a;
-  padding: 7px 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* MANTRA */
+.mantra {
+  background: var(--paper); border-bottom: 1px solid var(--rule);
+  padding: 7px 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
+.mantra-text { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 11px; color: var(--ink); font-weight: 500; }
+.mantra-sep { color: var(--rule); }
+.arc { display: flex; align-items: center; gap: 5px; font-family: 'DM Mono', monospace; font-size: 8.5px; color: var(--muted); flex-wrap: wrap; }
+.arc-n { color: var(--accent); font-weight: 500; }
+.arc-a { color: var(--rule); }
 
-.mantra-text {
-  font-family: 'DM Serif Display', serif;
-  font-style: italic;
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.01em;
+/* STATS */
+.stats-row { display: flex; gap: 8px; padding: 12px 16px 4px; max-width: 860px; margin: 0 auto; }
+.stat {
+  flex: 1; background: var(--paper); border: 1px solid var(--rule);
+  border-radius: var(--radius); padding: 8px 10px; text-align: center;
 }
+.stat-n { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--ink); line-height: 1; }
+.stat-l { font-family: 'DM Mono', monospace; font-size: 7.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
 
-.mantra-sep { color: #333; font-size: 10px; }
+/* MAIN */
+.main { padding: 10px 16px calc(var(--safe-bottom) + 70px); display: flex; flex-direction: column; gap: 10px; max-width: 860px; margin: 0 auto; }
 
-.mantra-arc {
-  font-family: 'DM Mono', monospace;
-  font-size: 8.5px;
-  color: #555;
-  letter-spacing: 0.08em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+/* WEEK CARD */
+.wcard { border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--paper); }
+.wcard-stripe { height: 3px; }
+.w1 .wcard-stripe { background: var(--w1); }
+.w2 .wcard-stripe { background: var(--w2); }
+.w3 .wcard-stripe { background: var(--w3); }
+.w4 .wcard-stripe { background: var(--w4); }
+
+.wcard-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; cursor: pointer; user-select: none;
+  border-bottom: 1px solid transparent; transition: background 0.15s;
 }
+.wcard-head:hover { background: var(--paper2); }
+.wcard.open .wcard-head { border-bottom-color: var(--rule); }
 
-.arc-step { display: flex; align-items: center; gap: 4px; }
-.arc-num { color: var(--accent); font-weight: 500; }
-.arc-arrow { color: #333; }
+.wh-left { display: flex; flex-direction: column; gap: 3px; }
+.wh-badges { display: flex; align-items: center; gap: 6px; }
+.wh-num { font-family: 'DM Mono', monospace; font-size: 8.5px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+.wh-tag { font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 2px; font-weight: 500; }
+.w1 .wh-tag { background: var(--w1l); color: var(--w1t); }
+.w2 .wh-tag { background: var(--w2l); color: var(--w2t); }
+.w3 .wh-tag { background: var(--w3l); color: var(--w3t); }
+.w4 .wh-tag { background: var(--w4l); color: var(--w4t); }
+.wh-title { font-family: 'DM Serif Display', serif; font-size: 15px; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; }
 
-/* ── MAIN SCROLL ── */
-.main {
-  padding: 16px 12px calc(var(--safe-bottom) + 80px);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 900px;
-  margin: 0 auto;
-}
+.wh-right { display: flex; align-items: center; gap: 8px; }
+.wh-count { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); }
+.chevron { font-size: 10px; color: var(--muted2); transition: transform 0.2s; }
+.wcard.open .chevron { transform: rotate(180deg); }
 
-/* ── WEEK CARD ── */
-.week-card {
-  background: #181818;
-  border: 1px solid #272727;
-  border-radius: 4px;
-  overflow: hidden;
-  transition: border-color 0.2s;
-}
+.wcard-body { display: none; flex-direction: column; }
+.wcard.open .wcard-body { display: flex; }
 
-.week-card:focus-within { border-color: #383838; }
-
-.card-stripe {
-  height: 3px;
-}
-.w1 .card-stripe { background: var(--w1); }
-.w2 .card-stripe { background: var(--w2); }
-.w3 .card-stripe { background: var(--w3); }
-.w4 .card-stripe { background: var(--w4); }
-
-.card-header {
-  padding: 12px 16px 10px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  border-bottom: 1px solid #222;
-  cursor: pointer;
-  user-select: none;
-}
-
-.card-header-left { display: flex; flex-direction: column; gap: 4px; }
-
-.week-badges { display: flex; align-items: center; gap: 6px; }
-
-.week-num {
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.week-tag {
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 2px;
-  font-weight: 500;
-}
-.w1 .week-tag { background: rgba(26,58,110,0.25); color: #7fa3d4; }
-.w2 .week-tag { background: rgba(139,26,26,0.25); color: #d47f7f; }
-.w3 .week-tag { background: rgba(90,74,0,0.25); color: #c8aa50; }
-.w4 .week-tag { background: rgba(61,26,92,0.25); color: #b07fd4; }
-
-.card-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 17px;
-  color: var(--paper);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-}
-
-.card-header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-top: 2px;
-}
-
-.post-count {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  color: var(--muted);
-  letter-spacing: 0.08em;
-}
-
-.chevron {
-  color: var(--muted);
-  font-size: 11px;
-  transition: transform 0.2s;
-}
-.week-card.open .chevron { transform: rotate(180deg); }
-
-/* ── CARD BODY ── */
-.card-body {
-  display: none;
-  flex-direction: column;
-}
-.week-card.open .card-body { display: flex; }
-
-/* Preset info */
+/* PRESET */
 .preset-block {
-  padding: 12px 16px;
-  border-bottom: 1px solid #222;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  padding: 10px 14px; border-bottom: 1px solid var(--rule);
+  display: flex; flex-direction: column; gap: 7px; background: var(--paper2);
 }
+.fl { font-family: 'DM Mono', monospace; font-size: 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 2px; }
+.preset-post { font-family: 'Instrument Sans', sans-serif; font-size: 11.5px; color: #555; font-style: italic; line-height: 1.45; }
+.preset-idea { font-family: 'DM Serif Display', serif; font-size: 13px; color: var(--ink); line-height: 1.3; }
+.obj-chip { display: inline-block; font-family: 'DM Mono', monospace; font-size: 8.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; border: 1px solid; }
+.w1 .obj-chip { border-color: rgba(26,58,110,0.4); color: var(--w1); background: var(--w1l); }
+.w2 .obj-chip { border-color: rgba(139,26,26,0.4); color: var(--w2); background: var(--w2l); }
+.w3 .obj-chip { border-color: rgba(90,74,0,0.4); color: var(--w3); background: var(--w3l); }
+.w4 .obj-chip { border-color: rgba(61,26,92,0.4); color: var(--w4); background: var(--w4l); }
 
-.preset-row { display: flex; flex-direction: column; gap: 3px; }
+/* POSTS */
+.posts-section { padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+.ps-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+.sec-title { font-family: 'DM Mono', monospace; font-size: 8.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
 
-.field-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
+.add-btn {
+  background: transparent; border: 1px solid var(--rule); color: var(--muted);
+  padding: 4px 10px; border-radius: var(--radius); cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 3px; transition: all 0.15s;
 }
+.add-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-.preset-text {
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 12px;
-  color: #ccc;
-  font-style: italic;
-  line-height: 1.4;
-}
+.post-item { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; animation: fadeIn 0.18s ease; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(-4px); } to { opacity:1; transform: translateY(0); } }
 
-.preset-idea {
-  font-family: 'DM Serif Display', serif;
-  font-size: 14px;
-  color: var(--paper);
-  line-height: 1.3;
+.pi-head { display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; border-bottom: 1px solid var(--rule); background: var(--paper2); }
+.pi-date-selectors { display:flex; align-items:center; gap:3px; }
+.pi-sel {
+  background: transparent; border: none; border-bottom: 1px solid var(--rule);
+  color: var(--accent); font-family: 'DM Mono', monospace; font-size: 9px;
+  letter-spacing: 0.05em; outline: none; cursor: pointer; padding: 1px 2px;
+  -webkit-appearance: none; appearance: none;
 }
+.pi-sel:focus { border-bottom-color: var(--muted); }
+.pi-sel-d { width: 32px; }
+.pi-sel-m { width: 34px; }
+.pi-sel-y { width: 40px; }
 
-.objective-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 2px;
-  width: fit-content;
+.wk-date-selectors { display:flex; align-items:center; gap:2px; }
+.wk-sel {
+  background: transparent; border: none; border-bottom: 1px dashed var(--rule);
+  color: var(--ink); font-family: 'DM Mono', monospace; font-size: 8.5px;
+  letter-spacing: 0.05em; outline: none; cursor: pointer; padding: 1px 1px;
+  -webkit-appearance: none; appearance: none;
 }
-.w1 .objective-chip { border: 1px solid rgba(26,58,110,0.6); color: #7fa3d4; background: rgba(26,58,110,0.1); }
-.w2 .objective-chip { border: 1px solid rgba(139,26,26,0.6); color: #d47f7f; background: rgba(139,26,26,0.1); }
-.w3 .objective-chip { border: 1px solid rgba(90,74,0,0.6); color: #c8aa50; background: rgba(90,74,0,0.1); }
-.w4 .objective-chip { border: 1px solid rgba(61,26,92,0.6); color: #b07fd4; background: rgba(61,26,92,0.1); }
+.wk-sel:focus { border-bottom-color: var(--accent); }
+.wk-sel-d { width: 28px; }
+.wk-sel-m { width: 30px; }
+.wk-sel-y { width: 38px; }
+.wk-date-sep { font-size: 8px; color: var(--rule); }
+.pi-status { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--rule); }
+.s-borrador { background: #ccc; }
+.s-listo { background: var(--accentl); }
+.s-publicado { background: #5a8f5a; }
+.pi-sl { font-family: 'DM Mono', monospace; font-size: 8px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.pi-del { background: transparent; border: none; color: var(--muted2); cursor: pointer; font-size: 11px; padding: 2px 4px; transition: color 0.15s; }
+.pi-del:hover { color: #944; }
 
-/* Posts section */
-.posts-section {
-  padding: 12px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.pi-ta {
+  width: 100%; background: transparent; border: none; color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif; font-size: 12.5px; line-height: 1.55;
+  padding: 8px 10px; resize: none; outline: none; min-height: 65px;
 }
+.pi-ta::placeholder { color: var(--muted2); }
 
-.posts-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+.pi-tags { padding: 3px 8px 7px; display: flex; flex-wrap: wrap; gap: 3px; border-top: 1px solid var(--rule); background: var(--paper2); }
+.ptag { font-family: 'DM Mono', monospace; font-size: 8.5px; color: var(--muted); background: transparent; border: 1px solid var(--rule); border-radius: 2px; padding: 2px 6px; cursor: pointer; transition: all 0.15s; }
+.ptag:hover { border-color: var(--muted); color: #555; }
+.ptag.active { border-color: rgba(139,105,20,0.5); color: var(--accent); background: rgba(200,170,96,0.1); }
 
-.section-title {
-  font-family: 'DM Mono', monospace;
-  font-size: 8.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.section-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #222;
-  min-width: 20px;
-}
+.empty-posts { text-align: center; padding: 16px 0; color: var(--muted2); font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; }
 
-.add-post-btn {
-  background: transparent;
-  border: 1px solid #333;
-  color: var(--muted);
-  padding: 4px 10px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transition: all 0.15s;
-}
-.add-post-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-/* Post item */
-.post-item {
-  background: #111;
-  border: 1px solid #252525;
-  border-radius: 3px;
-  overflow: hidden;
-  animation: slideIn 0.2s ease;
-}
-
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.post-item-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 7px 10px;
-  border-bottom: 1px solid #1e1e1e;
-}
-
-.post-date-input {
-  background: transparent;
-  border: none;
-  color: var(--accent);
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  outline: none;
-  width: 100px;
-  cursor: pointer;
-}
-.post-date-input::-webkit-calendar-picker-indicator {
-  filter: invert(0.4);
-  cursor: pointer;
-}
-
-.post-status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 1px solid #333;
-  transition: all 0.15s;
-}
-.status-dot.borrador { background: #444; }
-.status-dot.listo { background: #c8aa60; }
-.status-dot.publicado { background: #5a8f5a; }
-
-.status-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 7.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.post-delete-btn {
-  background: transparent;
-  border: none;
-  color: #444;
-  cursor: pointer;
-  font-size: 11px;
-  line-height: 1;
-  padding: 2px;
-  transition: color 0.15s;
-}
-.post-delete-btn:hover { color: #944; }
-
-.post-textarea {
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--paper);
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 12.5px;
-  line-height: 1.55;
-  padding: 10px 10px;
-  resize: none;
-  outline: none;
-  min-height: 70px;
-}
-.post-textarea::placeholder { color: #333; }
-
-.post-tags-row {
-  padding: 4px 10px 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.post-tag {
-  font-family: 'DM Mono', monospace;
-  font-size: 7.5px;
-  letter-spacing: 0.08em;
-  color: #555;
-  background: #1a1a1a;
-  border: 1px solid #252525;
-  border-radius: 2px;
-  padding: 2px 6px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.post-tag:hover { border-color: #444; color: #888; }
-.post-tag.active { background: rgba(200,170,96,0.1); border-color: rgba(200,170,96,0.4); color: var(--accent); }
-
-/* Month theme & notes */
-.meta-section {
-  padding: 10px 16px 14px;
-  border-top: 1px solid #1e1e1e;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.meta-field { display: flex; flex-direction: column; gap: 5px; }
-
-.meta-textarea {
-  background: #111;
-  border: 1px solid #252525;
-  border-radius: 3px;
-  color: var(--paper);
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 12px;
-  line-height: 1.5;
-  padding: 8px;
-  resize: none;
-  outline: none;
-  min-height: 52px;
+.preset-ta {
+  width: 100%; background: transparent; border: none; border-bottom: 1px dashed var(--rule);
+  color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-size: 11.5px; font-style: italic;
+  line-height: 1.45; padding: 2px 0 4px; resize: none; outline: none; min-height: 32px;
   transition: border-color 0.15s;
 }
-.meta-textarea::placeholder { color: #2e2e2e; }
-.meta-textarea:focus { border-color: #383838; }
-
-/* ── EMPTY STATE ── */
-.empty-posts {
-  text-align: center;
-  padding: 20px 0 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+.preset-ta:focus { border-bottom-color: var(--muted); background: rgba(255,255,255,0.5); }
+.preset-ta::placeholder { color: var(--muted2); font-style: italic; }
+.preset-idea-ta {
+  width: 100%; background: transparent; border: none; border-bottom: 1px dashed var(--rule);
+  color: var(--ink); font-family: 'DM Serif Display', serif; font-size: 13px;
+  line-height: 1.3; padding: 2px 0 4px; resize: none; outline: none; min-height: 30px;
+  transition: border-color 0.15s;
 }
+.preset-idea-ta:focus { border-bottom-color: var(--muted); background: rgba(255,255,255,0.5); }
+.preset-idea-ta::placeholder { color: var(--muted2); font-family: 'DM Serif Display', serif; }
 
-.empty-icon { font-size: 22px; opacity: 0.3; }
-
-.empty-text {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  color: #444;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* META */
+.meta-section {
+  padding: 8px 14px 12px; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--paper2);
 }
+.meta-field { display: flex; flex-direction: column; gap: 4px; }
+.meta-ta {
+  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+  color: var(--ink); font-family: 'Instrument Sans', sans-serif; font-size: 11.5px;
+  line-height: 1.5; padding: 6px 8px; resize: none; outline: none; min-height: 46px;
+  transition: border-color 0.15s;
+}
+.meta-ta::placeholder { color: var(--muted2); }
+.meta-ta:focus { border-color: var(--muted); }
 
-/* ── BOTTOM NAV ── */
+/* BOTTOM BAR */
 .bottom-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #0d0d0d;
-  border-top: 1px solid #1e1e1e;
-  padding: 10px 20px calc(var(--safe-bottom) + 10px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 100;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--paper); border-top: 1px solid var(--rule);
+  padding: 8px 20px calc(var(--safe-bottom) + 8px);
+  display: flex; align-items: center; justify-content: space-between; z-index: 100;
 }
-
-.stats-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.stat-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-}
-
-.stat-num {
-  font-family: 'DM Serif Display', serif;
-  font-size: 16px;
-  color: var(--paper);
-  line-height: 1;
-}
-
-.stat-label {
-  font-family: 'DM Mono', monospace;
-  font-size: 7px;
-  color: #555;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.stat-divider { width: 1px; height: 24px; background: #222; }
-
-.bottom-actions { display: flex; gap: 6px; }
+.stats-mini { display: flex; align-items: center; gap: 14px; }
+.sm-item { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.sm-n { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--ink); line-height: 1; }
+.sm-l { font-family: 'DM Mono', monospace; font-size: 7px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.sm-div { width: 1px; height: 22px; background: var(--rule); }
 
 .btn-print {
-  background: #1a1a1a;
-  border: 1px solid #2e2e2e;
-  color: var(--muted);
-  padding: 0 12px;
-  height: 32px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-family: 'DM Mono', monospace;
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  transition: all 0.15s;
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  background: transparent; border: 1px solid var(--rule); color: var(--muted);
+  padding: 0 12px; height: 30px; border-radius: var(--radius); cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.15s; display: flex; align-items: center; gap: 5px;
 }
-.btn-print:hover { border-color: #444; color: var(--paper); }
+.btn-print:hover { border-color: var(--ink); color: var(--ink); }
 
-/* ── TOAST ── */
+/* TOAST */
 .toast {
-  position: fixed;
-  top: 70px;
-  right: 16px;
-  background: #1e1e1e;
-  border: 1px solid var(--accent);
-  color: var(--paper);
-  padding: 8px 14px;
-  border-radius: 3px;
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  z-index: 200;
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: all 0.2s;
-  pointer-events: none;
+  position: fixed; top: 60px; right: 16px;
+  background: var(--ink); color: var(--paper);
+  padding: 7px 14px; border-radius: var(--radius);
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  z-index: 200; opacity: 0; transform: translateY(-6px); transition: all 0.2s; pointer-events: none;
 }
 .toast.show { opacity: 1; transform: translateY(0); }
 
-/* ── PRINT MODAL ── */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.8);
-  z-index: 300;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.modal-overlay.open { display: flex; }
-
-.modal {
-  background: #181818;
-  border: 1px solid #2e2e2e;
-  border-radius: 6px;
-  padding: 24px;
-  width: 100%;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.modal-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 18px;
-  color: var(--paper);
-}
-
-.modal-desc {
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-.modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
-
-.btn-cancel {
-  background: transparent;
-  border: 1px solid #333;
-  color: var(--muted);
-  padding: 0 16px;
-  height: 34px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* ── INSTALL BANNER ── */
-.install-banner {
-  display: none;
-  margin: 0 12px 0;
-  background: linear-gradient(135deg, #1a1a1a, #151515);
-  border: 1px solid rgba(200,170,96,0.3);
-  border-radius: 4px;
-  padding: 10px 14px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.install-banner.visible { display: flex; }
-
-.install-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.install-title {
-  font-family: 'DM Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.install-sub {
-  font-family: 'Instrument Sans', sans-serif;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.install-actions { display: flex; gap: 6px; }
-
-.btn-install {
-  background: var(--accent);
-  border: none;
-  color: var(--ink);
-  padding: 6px 14px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-family: 'DM Mono', monospace;
-  font-size: 8.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
-
-.btn-dismiss {
-  background: transparent;
-  border: 1px solid #333;
-  color: #555;
-  padding: 6px 10px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-size: 11px;
-}
-
-/* ── SCROLLBAR ── */
+/* SCROLLBAR */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
 
-/* ── PRINT STYLES ── */
+/* PRINT */
 @media print {
-  body { background: white; color: #111; }
-  .topbar, .month-bar, .mantra-strip, .bottom-bar, .add-post-btn,
-  .post-delete-btn, .install-banner, .toast, .modal-overlay { display: none !important; }
+  .topbar, .month-bar, .mantra, .bottom-bar, .add-btn, .pi-del { display: none !important; }
+  body, html { background: white; }
   .main { padding: 0; max-width: 100%; }
-  .week-card { border: 1.5px solid #ccc; break-inside: avoid; display: block; margin-bottom: 12px; }
-  .card-body { display: flex !important; }
-  .card-stripe { height: 4px; }
-  .week-card { background: white; }
-  .card-header { background: #f9f8f5; }
-  .card-title { color: #111; }
-  .week-badges { color: #555; }
-  .post-item { background: #f5f5f5; border: 1px solid #ddd; }
-  .post-textarea { color: #222; background: transparent; }
-  .meta-textarea { color: #333; background: #f9f9f9; border: 1px solid #ddd; }
-  .preset-text { color: #555; }
-  .preset-idea { color: #111; }
-  .field-label, .section-title, .post-date-input, .status-label, .post-count { color: #888; }
+  .wcard { break-inside: avoid; margin-bottom: 10px; }
+  .wcard-body { display: flex !important; }
+  .stats-row { display: none; }
 }
 
-/* ── DESKTOP ── */
 @media (min-width: 700px) {
-  .main { padding: 20px 20px 100px; }
-  .topbar { padding: 14px 24px; }
-  .month-bar { padding: 10px 24px; }
-  .mantra-strip { padding: 8px 24px; }
-  .bottom-bar { padding: 12px 24px; }
+  .main { padding: 12px 20px calc(var(--safe-bottom) + 80px); }
+  .stats-row { padding: 12px 20px 4px; }
 }
 </style>
 </head>
 <body>
 
-<!-- TOPBAR -->
 <div class="topbar">
-  <div class="topbar-left">
+  <div class="t-left">
     <span class="app-title">Cuadrante</span>
-    <span class="app-sub">Narrativa mensual</span>
+    <span class="app-sub">narrativa mensual</span>
   </div>
-  <div class="topbar-right">
-    <button class="btn-icon" onclick="exportData()" title="Exportar datos">⬇</button>
-    <button class="btn-icon" onclick="importData()" title="Importar datos">⬆</button>
-    <button class="btn-primary" onclick="openPrintModal()">Imprimir</button>
+  <div class="t-right">
+    <button class="btn-ghost" onclick="exportData()">Exportar</button>
+    <button class="btn-ghost" onclick="importClick()">Importar</button>
+    <button class="btn-accent" onclick="window.print()">Imprimir</button>
   </div>
 </div>
 
-<!-- MONTH NAV -->
 <div class="month-bar">
-  <div class="month-display">
-    <span class="month-name" id="monthName">—</span>
-    <span class="month-year" id="monthYear">—</span>
+  <div class="m-display">
+    <span class="m-name" id="mName">—</span>
+    <span class="m-year" id="mYear">—</span>
   </div>
-  <div class="month-nav">
-    <button class="nav-btn" onclick="changeMonth(-1)">‹</button>
-    <button class="nav-btn" onclick="goToday()">hoy</button>
-    <button class="nav-btn" onclick="changeMonth(1)">›</button>
+  <div class="m-nav">
+    <button class="nav-btn" onclick="chMonth(-1)">‹</button>
+    <button class="nav-btn" onclick="chMonth(0)" style="width:auto;padding:0 8px;font-family:'DM Mono',monospace;font-size:9px;">hoy</button>
+    <button class="nav-btn" onclick="chMonth(1)">›</button>
   </div>
 </div>
 
-<!-- MANTRA -->
-<div class="mantra-strip">
+<div class="mantra">
   <span class="mantra-text">"No creo contenido. Desarrollo una narrativa."</span>
   <span class="mantra-sep">·</span>
-  <div class="mantra-arc">
-    <div class="arc-step"><span class="arc-num">1</span> Control</div>
-    <span class="arc-arrow">→</span>
-    <div class="arc-step"><span class="arc-num">2</span> Aplicación</div>
-    <span class="arc-arrow">→</span>
-    <div class="arc-step"><span class="arc-num">3</span> Comportamiento</div>
-    <span class="arc-arrow">→</span>
-    <div class="arc-step"><span class="arc-num">4</span> Decisión</div>
+  <div class="arc">
+    <span class="arc-n">1</span> Control
+    <span class="arc-a">→</span>
+    <span class="arc-n">2</span> Aplicación
+    <span class="arc-a">→</span>
+    <span class="arc-n">3</span> Comportamiento
+    <span class="arc-a">→</span>
+    <span class="arc-n">4</span> Decisión
   </div>
 </div>
 
-<!-- INSTALL BANNER -->
-<div class="install-banner" id="installBanner">
-  <div class="install-text">
-    <span class="install-title">Instalar app</span>
-    <span class="install-sub">Añadir al escritorio para acceso rápido</span>
-  </div>
-  <div class="install-actions">
-    <button class="btn-install" onclick="installPWA()">Instalar</button>
-    <button class="btn-dismiss" onclick="dismissInstall()">✕</button>
-  </div>
+<div class="stats-row">
+  <div class="stat"><div class="stat-n" id="stTotal">0</div><div class="stat-l">Posts</div></div>
+  <div class="stat"><div class="stat-n" id="stPubl">0</div><div class="stat-l">Publicados</div></div>
+  <div class="stat"><div class="stat-n" id="stList">0</div><div class="stat-l">Listos</div></div>
+  <div class="stat"><div class="stat-n" id="stBorr">0</div><div class="stat-l">Borradores</div></div>
 </div>
 
-<!-- MAIN -->
 <div class="main" id="main"></div>
 
-<!-- BOTTOM BAR -->
 <div class="bottom-bar">
-  <div class="stats-row">
-    <div class="stat-item">
-      <span class="stat-num" id="statTotal">0</span>
-      <span class="stat-label">Posts</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-      <span class="stat-num" id="statPublicados">0</span>
-      <span class="stat-label">Publicados</span>
-    </div>
-    <div class="stat-divider"></div>
-    <div class="stat-item">
-      <span class="stat-num" id="statListos">0</span>
-      <span class="stat-label">Listos</span>
-    </div>
+  <div class="stats-mini">
+    <div class="sm-item"><span class="sm-n" id="bmTotal">0</span><span class="sm-l">Posts</span></div>
+    <div class="sm-div"></div>
+    <div class="sm-item"><span class="sm-n" id="bmPubl">0</span><span class="sm-l">Publicados</span></div>
+    <div class="sm-div"></div>
+    <div class="sm-item"><span class="sm-n" id="bmList">0</span><span class="sm-l">Listos</span></div>
   </div>
-  <div class="bottom-actions">
-    <button class="btn-print" onclick="openPrintModal()">🖨 Imprimir cuadrante</button>
-  </div>
+  <button class="btn-print" onclick="window.print()">🖨 Imprimir cuadrante</button>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
-
-<!-- PRINT MODAL -->
-<div class="modal-overlay" id="printModal">
-  <div class="modal">
-    <div class="modal-title">Imprimir cuadrante</div>
-    <div class="modal-desc">Se abrirá el diálogo de impresión del sistema. Recomendado: A4 horizontal, sin márgenes, con fondo de página activado.</div>
-    <div class="modal-actions">
-      <button class="btn-cancel" onclick="closePrintModal()">Cancelar</button>
-      <button class="btn-primary" onclick="doPrint()">Imprimir</button>
-    </div>
-  </div>
-</div>
-
-<input type="file" id="importFile" accept=".json" style="display:none" onchange="handleImport(event)">
+<input type="file" id="impFile" accept=".json" style="display:none" onchange="handleImp(event)">
 
 <script>
-// ══ DATA ══════════════════════════════════════════════
+const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const TAGS=['linkedin','patronaje','producción','tejido','ficha técnica','narrativa'];
+const STATUSES=['borrador','listo','publicado'];
+const SL={borrador:'Borrador',listo:'Listo',publicado:'Publicado'};
 
-const WEEKS_META = [
-  {
-    id: 'w1',
-    num: 'Semana 1',
-    tag: '🟦 Control',
-    title: 'Base',
-    post: 'La ficha técnica como herramienta de control de resultado',
-    idea: '"En producción no se interpreta. Se ejecuta."',
-    objetivo: 'Autoridad técnica pura',
-    context: null,
-    colorClass: 'w1'
-  },
-  {
-    id: 'w2',
-    num: 'Semana 2',
-    tag: '🟥 Aplicación',
-    title: 'Producto Real',
-    post: 'Las prendas que mejor funcionan visualmente… son las más exigentes técnicamente',
-    idea: 'Equilibrio, estructura, lo que no se ve.',
-    objetivo: 'Atracción de marcas',
-    context: 'Tipo IQ / Coosy (sin nombrar)',
-    colorClass: 'w2'
-  },
-  {
-    id: 'w3',
-    num: 'Semana 3',
-    tag: '🟨 Comportamiento',
-    title: 'Tejido',
-    post: 'Las prendas fluidas no fallan en diseño… fallan en cómo se comportan',
-    idea: 'Drapeado, escalado, pérdida de intención.',
-    objetivo: 'Refuerzo expertise técnico',
-    context: 'Tipo Coosy · fluidez, movimiento',
-    colorClass: 'w3'
-  },
-  {
-    id: 'w4',
-    num: 'Semana 4',
-    tag: '🟪 Decisión',
-    title: 'Negocio',
-    post: 'Cuándo una prenda está realmente lista para producción',
-    idea: 'Validación real vs percepción.',
-    objetivo: 'Perfil estratégico · no solo técnico',
-    context: null,
-    colorClass: 'w4'
-  }
+const WM=[
+  {id:'w1',num:'Semana 1',tag:'🟦 Control',title:'Base',post:'La ficha técnica como herramienta de control de resultado',idea:'"En producción no se interpreta. Se ejecuta."',obj:'Autoridad técnica pura',ctx:null},
+  {id:'w2',num:'Semana 2',tag:'🟥 Aplicación',title:'Producto Real',post:'Las prendas que mejor funcionan visualmente… son las más exigentes técnicamente',idea:'Equilibrio, estructura, lo que no se ve.',obj:'Atracción de marcas',ctx:'Tipo IQ / Coosy (sin nombrar)'},
+  {id:'w3',num:'Semana 3',tag:'🟨 Comportamiento',title:'Tejido',post:'Las prendas fluidas no fallan en diseño… fallan en cómo se comportan',idea:'Drapeado, escalado, pérdida de intención.',obj:'Refuerzo expertise técnico',ctx:'Tipo Coosy · fluidez, movimiento'},
+  {id:'w4',num:'Semana 4',tag:'🟪 Decisión',title:'Negocio',post:'Cuándo una prenda está realmente lista para producción',idea:'Validación real vs percepción.',obj:'Perfil estratégico · no solo técnico',ctx:null}
 ];
 
-const TAGS = ['linkedin', 'patronaje', 'producción', 'tejido', 'ficha técnica', 'narrativa'];
-const STATUSES = ['borrador', 'listo', 'publicado'];
+let cm=new Date().getMonth(),cy=new Date().getFullYear(),data={};
 
-let currentMonth = new Date().getMonth();
-let currentYear = new Date().getFullYear();
-let data = {};
+function sk(){return`cq_${cy}_${String(cm+1).padStart(2,'0')}`}
+function load(){try{const r=localStorage.getItem(sk());data=r?JSON.parse(r):defData();}catch{data=defData();}}
+function save(){localStorage.setItem(sk(),JSON.stringify(data));updateStats();}
+function defData(){const d={};WM.forEach(w=>{d[w.id]={tema:'',notas:'',posts:[]};});return d;}
+function ew(id){if(!data[id])data[id]={tema:'',notas:'',postRef:'',ideaClave:'',posts:[]}}
 
-function storageKey() {
-  return `cuadrante_${currentYear}_${String(currentMonth+1).padStart(2,'0')}`;
+function chMonth(d){
+  if(d===0){cm=new Date().getMonth();cy=new Date().getFullYear();}
+  else{cm+=d;if(cm>11){cm=0;cy++;}if(cm<0){cm=11;cy--;}}
+  load();renderAll();
 }
 
-function loadData() {
-  try {
-    const raw = localStorage.getItem(storageKey());
-    data = raw ? JSON.parse(raw) : defaultData();
-  } catch { data = defaultData(); }
+function updateStats(){
+  let tot=0,pub=0,lst=0,bor=0;
+  WM.forEach(w=>{ew(w.id);(data[w.id].posts||[]).forEach(p=>{tot++;if(p.status==='publicado')pub++;else if(p.status==='listo')lst++;else bor++;});});
+  ['stTotal','bmTotal'].forEach(id=>document.getElementById(id)&&(document.getElementById(id).textContent=tot));
+  ['stPubl','bmPubl'].forEach(id=>document.getElementById(id)&&(document.getElementById(id).textContent=pub));
+  ['stList','bmList'].forEach(id=>document.getElementById(id)&&(document.getElementById(id).textContent=lst));
+  document.getElementById('stBorr')&&(document.getElementById('stBorr').textContent=bor);
 }
 
-function saveData() {
-  localStorage.setItem(storageKey(), JSON.stringify(data));
+function renderAll(){
+  document.getElementById('mName').textContent=MONTHS[cm];
+  document.getElementById('mYear').textContent=cy;
+  const c=document.getElementById('main');c.innerHTML='';
+  WM.forEach(w=>renderCard(w,c));
   updateStats();
 }
 
-function defaultData() {
-  const d = {};
-  WEEKS_META.forEach(w => {
-    d[w.id] = { tema: '', notas: '', posts: [] };
-  });
-  return d;
-}
-
-function ensureWeek(wid) {
-  if (!data[wid]) data[wid] = { tema: '', notas: '', posts: [] };
-}
-
-// ══ MONTH ═════════════════════════════════════════════
-
-const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-
-function changeMonth(delta) {
-  currentMonth += delta;
-  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-  loadData();
-  renderAll();
-}
-
-function goToday() {
-  const now = new Date();
-  currentMonth = now.getMonth();
-  currentYear = now.getFullYear();
-  loadData();
-  renderAll();
-}
-
-function updateMonthHeader() {
-  document.getElementById('monthName').textContent = MONTHS[currentMonth];
-  document.getElementById('monthYear').textContent = currentYear;
-}
-
-// ══ RENDER ════════════════════════════════════════════
-
-function renderAll() {
-  updateMonthHeader();
-  const main = document.getElementById('main');
-  main.innerHTML = '';
-  WEEKS_META.forEach(w => renderWeekCard(w, main));
-  updateStats();
-}
-
-function renderWeekCard(w, container) {
-  ensureWeek(w.id);
-  const wd = data[w.id];
-  const postCount = wd.posts.length;
-  const isOpen = true; // start open
-
-  const card = document.createElement('div');
-  card.className = `week-card ${w.colorClass} open`;
-  card.id = `card-${w.id}`;
-
-  card.innerHTML = `
-    <div class="card-stripe"></div>
-    <div class="card-header" onclick="toggleCard('${w.id}')">
-      <div class="card-header-left">
-        <div class="week-badges">
-          <span class="week-num">${w.num}</span>
-          <span class="week-tag">${w.tag}</span>
-        </div>
-        <div class="card-title">${w.title}</div>
-      </div>
-      <div class="card-header-right">
-        <span class="post-count" id="count-${w.id}">${postCount} post${postCount !== 1 ? 's' : ''}</span>
-        <span class="chevron">▾</span>
-      </div>
+function renderCard(w,container){
+  ew(w.id);const wd=data[w.id];
+  const div=document.createElement('div');
+  div.className=`wcard ${w.id} open`;div.id=`card-${w.id}`;
+  div.innerHTML=`
+<div class="wcard-stripe"></div>
+<div class="wcard-head" onclick="toggleCard('${w.id}')">
+  <div class="wh-left">
+    <div class="wh-badges">
+      <span class="wh-num">${w.num}</span>
+      <span class="wh-tag">${w.tag}</span>
+      ${weekDateSelectors(w.id, wd.weekDate||'')}
     </div>
-    <div class="card-body">
-      <div class="preset-block">
-        <div class="preset-row">
-          <span class="field-label">Post referencia</span>
-          <span class="preset-text">${w.post}</span>
-        </div>
-        <div class="preset-row">
-          <span class="field-label">Idea clave</span>
-          <span class="preset-idea">${w.idea}</span>
-        </div>
-        ${w.context ? `<div class="preset-row"><span class="field-label">Contexto</span><span class="preset-text">${w.context}</span></div>` : ''}
-        <div>
-          <span class="objective-chip">◎ ${w.objetivo}</span>
-        </div>
-      </div>
-
-      <div class="posts-section">
-        <div class="posts-header">
-          <span class="section-title">Posts del mes</span>
-          <button class="add-post-btn" onclick="addPost('${w.id}')">+ Añadir post</button>
-        </div>
-        <div id="posts-${w.id}">
-          ${renderPosts(w.id)}
-        </div>
-      </div>
-
-      <div class="meta-section">
-        <div class="meta-field">
-          <span class="field-label">Tema del mes</span>
-          <textarea class="meta-textarea" placeholder="Ej: escalado en punto jersey…" oninput="saveMeta('${w.id}','tema',this.value)">${wd.tema || ''}</textarea>
-        </div>
-        <div class="meta-field">
-          <span class="field-label">Observaciones</span>
-          <textarea class="meta-textarea" placeholder="Notas libres…" oninput="saveMeta('${w.id}','notas',this.value)">${wd.notas || ''}</textarea>
-        </div>
-      </div>
+    <div class="wh-title">${w.title}</div>
+  </div>
+  <div class="wh-right">
+    <span class="wh-count" id="cnt-${w.id}">${wd.posts.length} post${wd.posts.length!==1?'s':''}</span>
+    <span class="chevron">▾</span>
+  </div>
+</div>
+<div class="wcard-body">
+  <div class="preset-block">
+    <div>
+      <div class="fl">Post referencia</div>
+      <textarea class="preset-ta" placeholder="${w.post}" oninput="savePreset('${w.id}','postRef',this.value)">${wd.postRef||w.post}</textarea>
     </div>
-  `;
-
-  container.appendChild(card);
+    <div>
+      <div class="fl">Idea clave</div>
+      <textarea class="preset-idea-ta" placeholder="${w.idea}" oninput="savePreset('${w.id}','ideaClave',this.value)">${wd.ideaClave||w.idea}</textarea>
+    </div>
+    ${w.ctx?`<div><div class="fl">Contexto</div><div class="preset-post">${w.ctx}</div></div>`:''}
+    <div><span class="obj-chip">◎ ${w.obj}</span></div>
+  </div>
+  <div class="posts-section">
+    <div class="ps-head">
+      <span class="sec-title">Posts del mes</span>
+      <button class="add-btn" onclick="addPost('${w.id}')">+ Añadir post</button>
+    </div>
+    <div id="posts-${w.id}">${renderPosts(w.id)}</div>
+  </div>
+  <div class="meta-section">
+    <div class="meta-field">
+      <div class="fl">Tema del mes</div>
+      <textarea class="meta-ta" placeholder="Ej: escalado en punto jersey…" oninput="saveMeta('${w.id}','tema',this.value)">${wd.tema||''}</textarea>
+    </div>
+    <div class="meta-field">
+      <div class="fl">Observaciones</div>
+      <textarea class="meta-ta" placeholder="Notas libres…" oninput="saveMeta('${w.id}','notas',this.value)">${wd.notas||''}</textarea>
+    </div>
+  </div>
+</div>`;
+  container.appendChild(div);
 }
 
-function renderPosts(wid) {
-  ensureWeek(wid);
-  const posts = data[wid].posts;
-  if (!posts.length) {
-    return `<div class="empty-posts">
-      <span class="empty-icon">✦</span>
-      <span class="empty-text">Sin posts este mes</span>
-    </div>`;
-  }
-  return posts.map((p,i) => renderPostItem(wid, p, i)).join('');
+function renderPosts(wid){
+  ew(wid);const posts=data[wid].posts;
+  if(!posts.length)return`<div class="empty-posts">Sin posts este mes · pulsa + para añadir</div>`;
+  return posts.map((p,i)=>renderPost(wid,p,i)).join('');
 }
 
-function renderPostItem(wid, p, i) {
-  const statusLabels = { borrador: 'Borrador', listo: 'Listo', publicado: 'Publicado' };
-  const tagsHtml = TAGS.map(t => `<span class="post-tag ${p.tags && p.tags.includes(t) ? 'active' : ''}" onclick="toggleTag('${wid}',${i},'${t}')">${t}</span>`).join('');
-
-  return `<div class="post-item" id="post-${wid}-${i}">
-    <div class="post-item-header">
-      <input type="date" class="post-date-input" value="${p.date || ''}" onchange="savePostField('${wid}',${i},'date',this.value)">
-      <div class="post-status">
-        <span class="status-dot ${p.status || 'borrador'}" onclick="cycleStatus('${wid}',${i})" title="Cambiar estado"></span>
-        <span class="status-label">${statusLabels[p.status || 'borrador']}</span>
-      </div>
-      <button class="post-delete-btn" onclick="deletePost('${wid}',${i})" title="Eliminar">✕</button>
-    </div>
-    <textarea class="post-textarea" placeholder="Escribe el contenido del post…" oninput="savePostField('${wid}',${i},'text',this.value)">${p.text || ''}</textarea>
-    <div class="post-tags-row">${tagsHtml}</div>
+function weekDateSelectors(wid, dateVal){
+  const [y,m,d] = dateVal ? dateVal.split('-') : ['','',''];
+  const days = Array.from({length:31},(_,k)=>`<option value="${String(k+1).padStart(2,'0')}" ${d===String(k+1).padStart(2,'0')?'selected':''}>${k+1}</option>`).join('');
+  const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
+    .map((mn,k)=>`<option value="${String(k+1).padStart(2,'0')}" ${m===String(k+1).padStart(2,'0')?'selected':''}>${mn}</option>`).join('');
+  const curY = new Date().getFullYear();
+  const years = [curY,curY+1].map(yr=>`<option value="${yr}" ${y===String(yr)?'selected':''}>${yr}</option>`).join('');
+  const onch = `updateWeekDate('${wid}',this)`;
+  return `<div class="wk-date-selectors" onclick="event.stopPropagation()">
+    <select class="wk-sel wk-sel-d" onchange="${onch}"><option value="">día</option>${days}</select>
+    <span class="wk-date-sep">·</span>
+    <select class="wk-sel wk-sel-m" onchange="${onch}"><option value="">mes</option>${months}</select>
+    <span class="wk-date-sep">·</span>
+    <select class="wk-sel wk-sel-y" onchange="${onch}"><option value="">año</option>${years}</select>
   </div>`;
 }
 
-function toggleCard(wid) {
-  const card = document.getElementById(`card-${wid}`);
-  card.classList.toggle('open');
+function updateWeekDate(wid, el){
+  const wrap = el.closest('.wk-date-selectors');
+  const d = wrap.querySelector('.wk-sel-d').value;
+  const m = wrap.querySelector('.wk-sel-m').value;
+  const y = wrap.querySelector('.wk-sel-y').value;
+  if(d&&m&&y){ ew(wid); data[wid].weekDate=`${y}-${m}-${d}`; save(); }
 }
 
-// ══ ACTIONS ═══════════════════════════════════════════
-
-function addPost(wid) {
-  ensureWeek(wid);
-  data[wid].posts.push({ text: '', date: '', status: 'borrador', tags: [] });
-  saveData();
-  refreshPosts(wid);
-  // open card if closed
-  const card = document.getElementById(`card-${wid}`);
-  if (!card.classList.contains('open')) card.classList.add('open');
-  // focus last textarea
-  setTimeout(() => {
-    const container = document.getElementById(`posts-${wid}`);
-    const tas = container.querySelectorAll('.post-textarea');
-    if (tas.length) tas[tas.length-1].focus();
-  }, 50);
+function dateSelectors(wid,i,dateVal){
+  const [y,m,d] = dateVal ? dateVal.split('-') : ['','',''];
+  const days = Array.from({length:31},(_,k)=>`<option value="${String(k+1).padStart(2,'0')}" ${d===String(k+1).padStart(2,'0')?'selected':''}>${k+1}</option>`).join('');
+  const months = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']
+    .map((mn,k)=>`<option value="${String(k+1).padStart(2,'0')}" ${m===String(k+1).padStart(2,'0')?'selected':''}>${mn}</option>`).join('');
+  const curY = new Date().getFullYear();
+  const years = [curY,curY+1].map(yr=>`<option value="${yr}" ${y===String(yr)?'selected':''}>${yr}</option>`).join('');
+  const onch = `updatePostDate('${wid}',${i},this)`;
+  return `<div class="pi-date-selectors">
+    <select class="pi-sel pi-sel-d" onchange="${onch}"><option value="">día</option>${days}</select>
+    <select class="pi-sel pi-sel-m" onchange="${onch}"><option value="">mes</option>${months}</select>
+    <select class="pi-sel pi-sel-y" onchange="${onch}"><option value="">año</option>${years}</select>
+  </div>`;
 }
 
-function deletePost(wid, i) {
-  ensureWeek(wid);
-  data[wid].posts.splice(i, 1);
-  saveData();
-  refreshPosts(wid);
-  showToast('Post eliminado');
+function updatePostDate(wid,i,el){
+  const wrap = el.closest('.pi-date-selectors');
+  const d = wrap.querySelector('.pi-sel-d').value;
+  const m = wrap.querySelector('.pi-sel-m').value;
+  const y = wrap.querySelector('.pi-sel-y').value;
+  if(d&&m&&y){ savePost(wid,i,'date',`${y}-${m}-${d}`); }
 }
 
-function savePostField(wid, i, field, value) {
-  ensureWeek(wid);
-  data[wid].posts[i][field] = value;
-  saveData();
-  updateCount(wid);
+function renderPost(wid,p,i){
+  const tags=TAGS.map(t=>`<span class="ptag ${p.tags&&p.tags.includes(t)?'active':''}" onclick="toggleTag('${wid}',${i},'${t}')">${t}</span>`).join('');
+  return`<div class="post-item">
+<div class="pi-head">
+  ${dateSelectors(wid,i,p.date||'')}
+  <div class="pi-status" onclick="cycleStatus('${wid}',${i})">
+    <span class="status-dot s-${p.status||'borrador'}"></span>
+    <span class="pi-sl">${SL[p.status||'borrador']}</span>
+  </div>
+  <button class="pi-del" onclick="delPost('${wid}',${i})">✕</button>
+</div>
+<textarea class="pi-ta" placeholder="Escribe el contenido del post…" oninput="savePost('${wid}',${i},'text',this.value)">${p.text||''}</textarea>
+<div class="pi-tags">${tags}</div>
+</div>`;
 }
 
-function cycleStatus(wid, i) {
-  ensureWeek(wid);
-  const cur = data[wid].posts[i].status || 'borrador';
-  const idx = STATUSES.indexOf(cur);
-  data[wid].posts[i].status = STATUSES[(idx+1) % STATUSES.length];
-  saveData();
-  refreshPosts(wid);
+function toggleCard(id){document.getElementById(`card-${id}`).classList.toggle('open');}
+
+function addPost(wid){
+  ew(wid);data[wid].posts.push({text:'',date:'',status:'borrador',tags:[]});
+  save();refreshPosts(wid);
+  const card=document.getElementById(`card-${wid}`);
+  if(!card.classList.contains('open'))card.classList.add('open');
+  setTimeout(()=>{const tas=document.getElementById(`posts-${wid}`).querySelectorAll('.pi-ta');if(tas.length)tas[tas.length-1].focus();},40);
 }
 
-function toggleTag(wid, i, tag) {
-  ensureWeek(wid);
-  const post = data[wid].posts[i];
-  if (!post.tags) post.tags = [];
-  const idx = post.tags.indexOf(tag);
-  if (idx >= 0) post.tags.splice(idx,1);
-  else post.tags.push(tag);
-  saveData();
-  // just toggle active class without full re-render
-  const postEl = document.getElementById(`post-${wid}-${i}`);
-  if (postEl) {
-    postEl.querySelectorAll('.post-tag').forEach(el => {
-      el.classList.toggle('active', post.tags.includes(el.textContent));
-    });
-  }
+function delPost(wid,i){ew(wid);data[wid].posts.splice(i,1);save();refreshPosts(wid);showToast('Post eliminado');}
+
+function savePost(wid,i,field,value){ew(wid);data[wid].posts[i][field]=value;save();updateCount(wid);}
+
+function cycleStatus(wid,i){
+  ew(wid);const cur=data[wid].posts[i].status||'borrador';
+  data[wid].posts[i].status=STATUSES[(STATUSES.indexOf(cur)+1)%STATUSES.length];
+  save();refreshPosts(wid);
 }
 
-function saveMeta(wid, field, value) {
-  ensureWeek(wid);
-  data[wid][field] = value;
-  saveData();
+function toggleTag(wid,i,tag){
+  ew(wid);const p=data[wid].posts[i];if(!p.tags)p.tags=[];
+  const idx=p.tags.indexOf(tag);if(idx>=0)p.tags.splice(idx,1);else p.tags.push(tag);
+  save();
+  const postEls=document.getElementById(`posts-${wid}`).querySelectorAll('.post-item');
+  const el=postEls[i];if(el)el.querySelectorAll('.ptag').forEach(t=>t.classList.toggle('active',p.tags.includes(t.textContent)));
 }
 
-function refreshPosts(wid) {
-  const container = document.getElementById(`posts-${wid}`);
-  if (container) container.innerHTML = renderPosts(wid);
-  updateCount(wid);
+function savePreset(wid,field,value){ew(wid);data[wid][field]=value;save();}
+
+function saveMeta(wid,field,value){ew(wid);data[wid][field]=value;save();}
+
+function refreshPosts(wid){
+  const c=document.getElementById(`posts-${wid}`);if(c)c.innerHTML=renderPosts(wid);updateCount(wid);
 }
 
-function updateCount(wid) {
-  ensureWeek(wid);
-  const el = document.getElementById(`count-${wid}`);
-  if (el) {
-    const n = data[wid].posts.length;
-    el.textContent = `${n} post${n !== 1 ? 's' : ''}`;
-  }
+function updateCount(wid){
+  ew(wid);const el=document.getElementById(`cnt-${wid}`);
+  if(el){const n=data[wid].posts.length;el.textContent=`${n} post${n!==1?'s':''}`;}
   updateStats();
 }
 
-function updateStats() {
-  let total = 0, publicados = 0, listos = 0;
-  WEEKS_META.forEach(w => {
-    ensureWeek(w.id);
-    const posts = data[w.id].posts || [];
-    total += posts.length;
-    publicados += posts.filter(p => p.status === 'publicado').length;
-    listos += posts.filter(p => p.status === 'listo').length;
-  });
-  document.getElementById('statTotal').textContent = total;
-  document.getElementById('statPublicados').textContent = publicados;
-  document.getElementById('statListos').textContent = listos;
-}
-
-// ══ PRINT ═════════════════════════════════════════════
-
-function openPrintModal() {
-  document.getElementById('printModal').classList.add('open');
-}
-function closePrintModal() {
-  document.getElementById('printModal').classList.remove('open');
-}
-function doPrint() {
-  closePrintModal();
-  // Open all cards before printing
-  document.querySelectorAll('.week-card').forEach(c => c.classList.add('open'));
-  setTimeout(() => window.print(), 100);
-}
-
-// ══ EXPORT / IMPORT ═══════════════════════════════════
-
-function exportData() {
-  const allData = {};
-  for (let k of Object.keys(localStorage)) {
-    if (k.startsWith('cuadrante_')) allData[k] = JSON.parse(localStorage.getItem(k));
-  }
-  const blob = new Blob([JSON.stringify(allData, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `cuadrante_backup_${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
+function exportData(){
+  const all={};
+  for(let k of Object.keys(localStorage)){if(k.startsWith('cq_'))all[k]=JSON.parse(localStorage.getItem(k));}
+  const b=new Blob([JSON.stringify(all,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download=`cuadrante_${new Date().toISOString().slice(0,10)}.json`;a.click();
   showToast('Datos exportados');
 }
-
-function importData() {
-  document.getElementById('importFile').click();
+function importClick(){document.getElementById('impFile').click();}
+function handleImp(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);for(let[k,v]of Object.entries(d)){if(k.startsWith('cq_'))localStorage.setItem(k,JSON.stringify(v));}load();renderAll();showToast('Importado');}catch{showToast('Error en archivo');}};
+  r.readAsText(f);e.target.value='';
 }
 
-function handleImport(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    try {
-      const imported = JSON.parse(ev.target.result);
-      for (let [k,v] of Object.entries(imported)) {
-        if (k.startsWith('cuadrante_')) localStorage.setItem(k, JSON.stringify(v));
-      }
-      loadData();
-      renderAll();
-      showToast('Datos importados');
-    } catch { showToast('Error en el archivo'); }
-  };
-  reader.readAsText(file);
-  e.target.value = '';
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
 }
 
-// ══ TOAST ═════════════════════════════════════════════
-
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2000);
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 
-// ══ PWA INSTALL ═══════════════════════════════════════
-
-let deferredPrompt = null;
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-  if (!localStorage.getItem('installDismissed')) {
-    document.getElementById('installBanner').classList.add('visible');
-  }
-});
-
-function installPWA() {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  deferredPrompt.userChoice.then(r => {
-    if (r.outcome === 'accepted') {
-      document.getElementById('installBanner').classList.remove('visible');
-      showToast('App instalada ✓');
-    }
-    deferredPrompt = null;
-  });
-}
-
-function dismissInstall() {
-  document.getElementById('installBanner').classList.remove('visible');
-  localStorage.setItem('installDismissed', '1');
-}
-
-window.addEventListener('appinstalled', () => {
-  document.getElementById('installBanner').classList.remove('visible');
-});
-
-// ══ SERVICE WORKER ════════════════════════════════════
-
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
-
-// ══ INIT ══════════════════════════════════════════════
-
-loadData();
-renderAll();
+load();renderAll();
 </script>
 </body>
 </html>
